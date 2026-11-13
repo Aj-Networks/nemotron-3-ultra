@@ -66,7 +66,6 @@ class Phase1Verifier:
     def check_config(self) -> bool:
         config_paths = [
             Path.home() / ".config" / "opencode" / "opencode.json",
-            ROOT / "examples" / "opencode.example.json",
         ]
         valid_models = [
             "nvidia/nemotron-3-ultra-550b-a55b",
@@ -76,7 +75,7 @@ class Phase1Verifier:
         for p in config_paths:
             if p.exists():
                 try:
-                    with open(p) as f:
+                    with open(p, encoding="utf-8-sig") as f:
                         config = json.load(f)
                     if config.get("model") in valid_models:
                         self.checks_passed.append(f"OpenCode config found at {p}")
