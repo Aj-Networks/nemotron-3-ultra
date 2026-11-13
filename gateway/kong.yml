@@ -2,7 +2,11 @@ _format_version: "3.0"
 _transform: true
 
 # Kong Gateway Config for Nemotron 3 Ultra API
-# Provides: Rate limiting, Authentication, Logging, Request/Response transformation
+# UNTESTED REFERENCE. Never run by the author. Known issues to fix before use:
+# - "circuit-breaker" is not a plugin bundled with Kong
+# - http-log points at a "log-collector" service that docker-compose.yml does not define
+# - ${CONSUMER_API_KEY} and ${ADMIN_API_KEY} are not expanded by Kong in this file
+# - consumer keys belong under keyauth_credentials, not under a key-auth plugin
 
 services:
   - name: nemotron-api

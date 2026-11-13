@@ -1,3 +1,8 @@
+# UNTESTED REFERENCE. This stack has never been run by the author.
+# It needs datacenter GPUs (see docs/00-limitations.md) and gateway/kong.yml
+# has known issues listed at the top of that file. Review every line before use.
+# All published ports are bound to 127.0.0.1. Expose them only on purpose.
+
 version: '3.8'
 
 services:
@@ -44,7 +49,7 @@ services:
       --speculative-config '{"method": "nemotron_h_mtp", "num_speculative_tokens": 5}'
       --model-loader-extra-config '{"enable_multithread_load": true, "num_threads": 96}'
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
@@ -95,7 +100,7 @@ services:
       --trust-remote-code
       --log-level info
     ports:
-      - "8001:8000"
+      - "127.0.0.1:8001:8000"
     restart: unless-stopped
     profiles: ["sglang"]
 
@@ -115,9 +120,8 @@ services:
     volumes:
       - ./gateway/kong.yml:/kong/kong.yml:ro
     ports:
-      - "8080:8000"
-      - "8443:8443"
-      - "8001:8001"
+      - "127.0.0.1:8080:8000"
+      - "127.0.0.1:8443:8443"
     depends_on:
       - nemotron-vllm
     restart: unless-stopped
@@ -136,7 +140,7 @@ services:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
@@ -157,7 +161,7 @@ services:
       - ./monitoring/datasources:/etc/grafana/provisioning/datasources:ro
       - grafana-data:/var/lib/grafana
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - prometheus
     restart: unless-stopped
@@ -167,8 +171,6 @@ services:
     image: redis:7-alpine
     container_name: nemotron-redis
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly yes --appendfsync everysec
-    ports:
-      - "6379:6379"
     volumes:
       - redis-data:/data
     restart: unless-stopped
