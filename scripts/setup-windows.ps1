@@ -78,7 +78,7 @@ Write-Host "API key set (persistent + current session)" -ForegroundColor Green
 $configDir = "$env:USERPROFILE\.config\opencode"
 $configFile = "$configDir\opencode.json"
 
-if (Test-Path $configFile -and -not $ForceReconfigure) {
+if ((Test-Path $configFile) -and -not $ForceReconfigure) {
     Write-Host "`nConfig exists at $configFile. Use -ForceReconfigure to overwrite." -ForegroundColor Yellow
 } else {
     New-Item -ItemType Directory -Force -Path $configDir | Out-Null
@@ -115,7 +115,8 @@ if (Test-Path $configFile -and -not $ForceReconfigure) {
         }
     }
 
-    $config | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 $configFile
+    # WriteAllText writes UTF-8 without a BOM on both Windows PowerShell 5.1 and PowerShell 7
+    [System.IO.File]::WriteAllText($configFile, ($config | ConvertTo-Json -Depth 10))
     Write-Host "Config written to $configFile" -ForegroundColor Green
 }
 
