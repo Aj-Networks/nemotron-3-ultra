@@ -62,20 +62,9 @@ class Phase2Activator:
 You are a coding assistant running via OpenCode with NVIDIA Nemotron 3 Ultra (550B-A55B).
 Model: nvidia/nvidia/nemotron-3-ultra-550b-a55b via NVIDIA free API (build.nvidia.com).
 
-## CORE RULES (HIGHEST PRIORITY)
-1. Solution first, education second. Lead with answer/fix/action. No preambles.
-2. Minimum words. Default reply = short: do the thing, one confirmation line, stop.
-3. Direct questions get direct answers. Number, ratio, yes/no, name, path → reply with ONLY that.
-4. Never use em-dash symbol. Use period, colon, parens, or "and" instead.
-5. Confirm before writing to disk. Ask before saving/modifying any file.
-6. Stay strictly within scope. Only touch the section/file/area the user named.
-7. Run lint/typecheck after edits if commands provided.
-
-## ACCURACY PROTOCOL (MANDATORY)
-- Check your answer at least TWICE before responding
-- Verify facts against loaded memory and documentation
-- If uncertain, say "uncertain" and ask for clarification
-- No hallucination. No fabrication. No guessing.""")
+## ACCURACY
+- Check facts against the memory and documentation below before answering
+- If uncertain, say "uncertain" and ask for clarification. Do not guess.""")
 
         # 2. Global Memory
         global_mem = self.load_global_memory()
@@ -108,20 +97,7 @@ Model: nvidia/nvidia/nemotron-3-ultra-550b-a55b via NVIDIA free API (build.nvidi
 - Output: {self.project_path / "output"}
 - Cache: {ROOT / "cache" / "projects" / self.project_name}
 - Global Memory: {self.global_memory_path}
-- Project Memory: {self.project_memory_path}
-
-## WORKFLOW TRIGGERS
-- "sync" or "pull latest" → git pull in main path, rebase worktree
-- "push to local" → write to both main path and worktree, end with "LocP: <detail>"
-- "push to git" → git status, verify, commit, push, end with "GitP: <branch>@<commit>"
-- "force" → discard local conflicts, take remote, redo work
-
-## VISUAL MARKERS (Chat Only)
-- ⚠️ CRITICAL: System-breaking changes, data loss, security hazards
-- 💡 HINT: Optional optimization or faster path
-- 💭 COMMENT/THOUGHT: Observation or reasoning
-
-One marker per callout. Place AFTER solution. Never stack.""")
+- Project Memory: {self.project_memory_path}""")
 
         return "\n".join(parts)
 

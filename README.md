@@ -32,7 +32,7 @@ python3 scripts/opencode_runner.py my-project
 ## What you get
 
 - **Free model**: 550B params, up to 1M context, via NVIDIA's free tier
-- **Memory**: global and per-project notes, loaded into OpenCode automatically (via `AGENTS.md`)
+- **Memory**: global and per-project notes, loaded into OpenCode automatically (via `AGENTS.md`, together with the limits doc)
 - **Checks**: setup verified before launch (Node.js, OpenCode, API key, config, folders)
 - **Self-host reference (untested)**: Docker configs for vLLM or SGLang, Kong, Grafana. Never run by the author, needs datacenter GPUs and fixes before use.
 

@@ -128,14 +128,12 @@ python scripts/phase1_verify.py my-project
    - `cache/activation_summary.json`: Metadata
 
 **System prompt includes:**
-- Core rules (solution-first, no em-dashes, confirm before write, etc.)
+- A short accuracy note (check facts against memory, say "uncertain" instead of guessing)
 - Global memory (user profile, preferences, cross-project rules)
 - Project memory (project-specific context, rules, history)
 - Official model limitations (free tier limits, benchmarks, hardware reqs)
 - Recent cache context
 - Project structure paths
-- Workflow triggers (sync, push to local, push to git, force)
-- Visual marker specifications
 
 **Run manually:**
 ```bash
