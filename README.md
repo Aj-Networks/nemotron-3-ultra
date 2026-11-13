@@ -14,7 +14,7 @@ You need: [Node.js LTS](https://nodejs.org), Python 3, and a free key from [buil
 ```powershell
 git clone https://github.com/Aj-Networks/nemotron-3-ultra.git
 cd nemotron-3-ultra
-.\scripts\setup-windows.ps1 -ProjectName my-project
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1 -ProjectName my-project
 # reopen PowerShell, then:
 python scripts/opencode_runner.py my-project
 ```
@@ -23,9 +23,10 @@ python scripts/opencode_runner.py my-project
 ```bash
 git clone https://github.com/Aj-Networks/nemotron-3-ultra.git
 cd nemotron-3-ultra
+chmod +x scripts/setup-unix.sh
 ./scripts/setup-unix.sh my-project
 # restart shell, then:
-python scripts/opencode_runner.py my-project
+python3 scripts/opencode_runner.py my-project
 ```
 
 ## What you get
