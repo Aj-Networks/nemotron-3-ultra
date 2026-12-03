@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <title>Nemotron 3 Ultra + OpenCode</title>
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <rect x="100" y="100" width="1080" height="420" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <line x1="101" y1="172" x2="1179" y2="172" stroke="#30363d" stroke-width="2"/>
+  <circle cx="146" cy="136" r="10" fill="#f85149"/>
+  <circle cx="180" cy="136" r="10" fill="#d29922"/>
+  <circle cx="214" cy="136" r="10" fill="#3fb950"/>
+  <g font-family="Consolas, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace">
+    <text x="160" y="250" font-size="26" fill="#8b949e">$ python3 scripts/opencode_runner.py my-project</text>
+    <text x="160" y="345" font-size="56" font-weight="700" fill="#e6edf3">Nemotron 3 Ultra + OpenCode</text>
+    <text x="160" y="420" font-size="27" fill="#4493f8">550B coding assistant in your terminal.</text>
+    <text x="160" y="462" font-size="27" fill="#4493f8">Free API. No GPU.</text>
+    <text x="640" y="590" font-size="18" fill="#8b949e" text-anchor="middle">github.com/Aj-Networks/nemotron-3-ultra  |  Not affiliated with NVIDIA or OpenCode</text>
+  </g>
+</svg>
