@@ -1,3 +1,5 @@
+![Nemotron 3 Ultra + OpenCode: 550B coding assistant in your terminal. Free API. No GPU.](website/assets/images/social-preview.png)
+
 # Nemotron 3 Ultra + OpenCode
 
 Run NVIDIA's **Nemotron 3 Ultra (550B)** as a coding assistant in your terminal. Free API, no GPU, no credit card. Tested on Windows 11 and macOS.
